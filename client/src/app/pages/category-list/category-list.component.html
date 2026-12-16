@@ -1,0 +1,6 @@
+<h2>Danh mục</h2>
+<ul>
+  @for (c of categories(); track c.id) {
+    <li>{{ c.name }} – {{ c.description }}</li>
+  }
+</ul>

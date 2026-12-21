@@ -1,1 +1,31 @@
-<router-outlet />
+<div class="shell">
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <div class="brand">
+      <span class="brand-logo">S</span>
+      <div>
+        <strong>ShopQuanAo</strong>
+        <small>Quản lý cửa hàng</small>
+      </div>
+    </div>
+    <nav>
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" (click)="menuOpen.set(false)">
+          <span>{{ item.icon }}</span>{{ item.label }}
+        </a>
+      }
+    </nav>
+    <div class="sidebar-foot">Thực tập · Tuần 01</div>
+  </aside>
+
+  <div class="backdrop" [class.show]="menuOpen()" (click)="menuOpen.set(false)"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon" (click)="menuOpen.set(!menuOpen())" aria-label="Mở menu">☰</button>
+      <strong>ShopQuanAo</strong>
+    </header>
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

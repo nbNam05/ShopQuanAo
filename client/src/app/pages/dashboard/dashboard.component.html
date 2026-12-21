@@ -1,0 +1,53 @@
+<div class="page-header">
+  <div>
+    <h2>Tổng quan</h2>
+    <p>Số liệu nhanh về cửa hàng</p>
+  </div>
+  <button class="btn" (click)="load()">↻ Làm mới</button>
+</div>
+
+@if (error(); as msg) {
+  <div class="alert">
+    <span>{{ msg }}</span>
+    <button class="btn btn-sm" (click)="load()">Thử lại</button>
+  </div>
+} @else if (loading()) {
+  <div class="grid stats">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <div class="skeleton" style="height: 96px"></div>
+    }
+  </div>
+} @else {
+  <div class="grid stats">
+    <div class="card stat"><span class="stat-label">Sản phẩm</span><strong>{{ totalProducts() }}</strong></div>
+    <div class="card stat"><span class="stat-label">Danh mục</span><strong>{{ totalCategories() }}</strong></div>
+    <div class="card stat"><span class="stat-label">Giá trung bình</span><strong>{{ avgPrice() | vnd }}</strong></div>
+    <div class="card stat"><span class="stat-label">Giá cao nhất</span><strong>{{ maxPrice() | vnd }}</strong></div>
+  </div>
+
+  <div class="grid two">
+    <section class="card">
+      <h3>Sản phẩm theo danh mục</h3>
+      @for (row of byCategory(); track row.id) {
+        <div class="bar-row">
+          <span>{{ row.name }}</span>
+          <div class="bar"><div class="bar-fill" [style.width.%]="row.percent"></div></div>
+          <b>{{ row.count }}</b>
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <h3>Sản phẩm mới thêm</h3>
+      <ul class="list">
+        @for (p of latest(); track p.id) {
+          <li>
+            <div><strong>{{ p.name }}</strong><small>{{ p.sku }}</small></div>
+            <span>{{ p.price | vnd }}</span>
+          </li>
+        }
+      </ul>
+      <a routerLink="/products" class="link">Xem tất cả →</a>
+    </section>
+  </div>
+}

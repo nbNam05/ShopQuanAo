@@ -1,0 +1,1 @@
+export const hue = (id: number): number => (id * 67) % 360;

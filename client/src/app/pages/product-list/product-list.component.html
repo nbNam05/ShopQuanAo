@@ -1,0 +1,90 @@
+<div class="page-header">
+  <div>
+    <h2>Sản phẩm</h2>
+    <p>{{ filtered().length }} sản phẩm</p>
+  </div>
+</div>
+
+<div class="card toolbar">
+  <input class="input" type="search" placeholder="Tìm theo tên, SKU, thương hiệu…" #q
+         [value]="query()" (input)="setQuery(q.value)" />
+
+  <select class="input" #c (change)="setCategory(+c.value)">
+    <option value="0" [selected]="categoryId() === 0">Tất cả danh mục</option>
+    @for (cat of categories(); track cat.id) {
+      <option [value]="cat.id" [selected]="categoryId() === cat.id">{{ cat.name }}</option>
+    }
+  </select>
+
+  <select class="input" #s (change)="setSort($any(s.value))">
+    <option value="name">Tên A → Z</option>
+    <option value="price-asc">Giá thấp → cao</option>
+    <option value="price-desc">Giá cao → thấp</option>
+  </select>
+
+  @if (query() || categoryId()) {
+    <button class="btn" (click)="reset()">Xóa lọc</button>
+  }
+</div>
+
+@if (error(); as msg) {
+  <div class="alert">
+    <span>{{ msg }}</span>
+    <button class="btn btn-sm" (click)="load()">Thử lại</button>
+  </div>
+} @else if (loading()) {
+  <div class="skeleton" style="height: 360px"></div>
+} @else if (filtered().length === 0) {
+  <div class="card state">Không tìm thấy sản phẩm phù hợp.</div>
+} @else {
+  <div class="card table-card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th><th>SKU</th><th>Danh mục</th><th>Thương hiệu</th><th class="num">Giá</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of paged(); track p.id) {
+            <tr tabindex="0" (click)="selected.set(p)" (keydown.enter)="selected.set(p)">
+              <td>
+                <div class="prod">
+                  <span class="avatar" [style.--h]="hue(p.categoryId)">{{ p.name.charAt(0) }}</span>
+                  <strong>{{ p.name }}</strong>
+                </div>
+              </td>
+              <td><code>{{ p.sku }}</code></td>
+              <td><span class="badge" [style.--h]="hue(p.categoryId)">{{ categoryMap().get(p.categoryId) ?? '—' }}</span></td>
+              <td>{{ p.brand || '—' }}</td>
+              <td class="num">{{ p.price | vnd }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span>Trang {{ currentPage() }} / {{ totalPages() }}</span>
+      <div>
+        <button class="btn btn-sm" [disabled]="currentPage() === 1" (click)="go(-1)">‹ Trước</button>
+        <button class="btn btn-sm" [disabled]="currentPage() === totalPages()" (click)="go(1)">Sau ›</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (selected(); as p) {
+  <div class="modal-backdrop" (click)="selected.set(null)">
+    <div class="card modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="btn-icon modal-close" (click)="selected.set(null)" aria-label="Đóng">✕</button>
+      <span class="avatar lg" [style.--h]="hue(p.categoryId)">{{ p.name.charAt(0) }}</span>
+      <h3>{{ p.name }}</h3>
+      <dl>
+        <dt>SKU</dt><dd><code>{{ p.sku }}</code></dd>
+        <dt>Danh mục</dt><dd>{{ categoryMap().get(p.categoryId) ?? '—' }}</dd>
+        <dt>Thương hiệu</dt><dd>{{ p.brand || '—' }}</dd>
+        <dt>Giá bán</dt><dd>{{ p.price | vnd }}</dd>
+      </dl>
+    </div>
+  </div>
+}

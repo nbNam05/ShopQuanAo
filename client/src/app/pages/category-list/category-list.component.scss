@@ -1,0 +1,9 @@
+.search { max-width: 280px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cat {
+  display: flex; flex-direction: column; gap: 10px;
+  h3 { font-size: 1.1rem; }
+  .desc { color: var(--muted); flex: 1; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+}
+.link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.9rem; }

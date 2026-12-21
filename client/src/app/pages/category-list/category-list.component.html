@@ -1,6 +1,37 @@
-<h2>Danh mục</h2>
-<ul>
-  @for (c of categories(); track c.id) {
-    <li>{{ c.name }} – {{ c.description }}</li>
-  }
-</ul>
+<div class="page-header">
+  <div>
+    <h2>Danh mục</h2>
+    <p>{{ visible().length }} danh mục đang hoạt động</p>
+  </div>
+  <input class="input search" type="search" placeholder="Tìm danh mục…" #q
+         [value]="query()" (input)="query.set(q.value)" />
+</div>
+
+@if (error(); as msg) {
+  <div class="alert">
+    <span>{{ msg }}</span>
+    <button class="btn btn-sm" (click)="load()">Thử lại</button>
+  </div>
+} @else if (loading()) {
+  <div class="grid cards">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <div class="skeleton" style="height: 150px"></div>
+    }
+  </div>
+} @else if (visible().length === 0) {
+  <div class="card state">Không có danh mục phù hợp.</div>
+} @else {
+  <div class="grid cards">
+    @for (c of visible(); track c.id) {
+      <article class="card cat">
+        <span class="avatar lg" [style.--h]="hue(c.id)">{{ c.name.charAt(0) }}</span>
+        <h3>{{ c.name }}</h3>
+        <p class="desc">{{ c.description || 'Chưa có mô tả' }}</p>
+        <div class="foot">
+          <span class="badge" [style.--h]="hue(c.id)">{{ counts().get(c.id) ?? 0 }} sản phẩm</span>
+          <a class="link" routerLink="/products" [queryParams]="{ categoryId: c.id }">Xem sản phẩm →</a>
+        </div>
+      </article>
+    }
+  </div>
+}

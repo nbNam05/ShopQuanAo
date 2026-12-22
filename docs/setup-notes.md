@@ -5,7 +5,7 @@
 ## Phiên bản công cụ
 | Công cụ | Phiên bản |
 |---|---|
-| .NET SDK | 11.0.101 (ghim bằng global.json; máy còn thêm 10.0.401) |
+| .NET SDK | 11.0.101 |
 | Node.js / npm | v24.15.0 / 11.12.1 |
 | Angular CLI | 22.3.1 |
 | SQL Server / SSMS | <kết quả @@VERSION> / 20.x |
